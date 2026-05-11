@@ -130,7 +130,7 @@ def render_jira_configuration(settings: JiraSettings) -> JiraSchemaService | Non
         return None
 
     st.success("Configuración Jira Assets cargada desde variables de entorno.")
-    st.caption(f"Workspace configurado: {settings.workspace_id}")
+    
     if settings.loaded_env_path:
         st.caption(f"Archivo .env detectado: {settings.loaded_env_path}")
     return get_schema_service(settings)
@@ -315,14 +315,7 @@ def render_object_type_viewer(
         st.info("Este tipo de objeto no tiene atributos visibles desde la API.")
         return
 
-    with st.expander("Ver definición de atributos"):
-        object_type_name_by_id = {
-            str(object_type["id"]): str(object_type["name"]).strip()
-            for object_type in object_types
-        }
-        attributes_dataframe = build_attribute_view(attributes, object_type_name_by_id)
-        st.dataframe(attributes_dataframe, width="stretch")
-
+    
 
 def render_relationship_map(
     service: JiraSchemaService,
